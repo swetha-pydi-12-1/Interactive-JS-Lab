@@ -1,8 +1,3 @@
-
-/* =====================================
-   1. COLOR VARIABLES & RESET
-===================================== */
-
 :root {
   --orange: #F28C28;
   --orange-dark: #E87516;
@@ -44,10 +39,6 @@ select {
 button {
   cursor: pointer;
 }
-
-/* =====================================
-   2. HEADER & NAVIGATION
-===================================== */
 
 .site-header {
   width: 100%;
@@ -100,9 +91,21 @@ button {
   border-radius: 6px;
 }
 
-/* =====================================
-   3. HERO SECTION
-===================================== */
+.hero-art {
+  width: 600px;
+  height: 500px;
+  min-width: 500px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 
 .hero {
   min-height: 520px;
@@ -163,10 +166,6 @@ button {
   box-shadow: 0 15px 40px rgba(242, 140, 40, 0.18);
 }
 
-/* =====================================
-   4. COMMON BUTTONS
-===================================== */
-
 .primary-btn,
 .demo-btn {
   display: inline-block;
@@ -193,10 +192,6 @@ button {
   transform: scale(0.97);
 }
 
-/* =====================================
-   5. COMMON SECTIONS
-===================================== */
-
 .section {
   padding: 75px 8%;
   background: var(--white);
@@ -222,10 +217,6 @@ button {
   color: var(--muted);
   font-size: 15px;
 }
-
-/* =====================================
-   6. CONCEPT CARDS
-===================================== */
 
 .concept-grid {
   display: grid;
@@ -271,10 +262,6 @@ button {
   overflow-wrap: anywhere;
 }
 
-/* =====================================
-   7. DEMO PANELS
-===================================== */
-
 .demo-panel {
   background: var(--white);
   padding: 28px;
@@ -308,10 +295,6 @@ button {
   min-height: 65px;
 }
 
-/* =====================================
-   8. FUNCTION BUTTON GRID
-===================================== */
-
 .button-grid {
   display: flex;
   justify-content: center;
@@ -328,10 +311,6 @@ button {
 .demo-btn:hover {
   background: var(--tomato);
 }
-
-/* =====================================
-   9. EVENT OUTPUTS
-===================================== */
 
 .event-output {
   background: var(--light-red);
@@ -360,10 +339,6 @@ button {
 .event-demo:hover {
   background: var(--tomato);
 }
-
-/* =====================================
-   10. INPUTS & SELECT
-===================================== */
 
 label {
   display: block;
@@ -396,20 +371,12 @@ input::placeholder {
   color: #AAAAAA;
 }
 
-/* =====================================
-   11. SMALL NOTES
-===================================== */
-
 .small-note {
   color: var(--muted);
   font-size: 13px;
   margin-top: 18px;
   line-height: 1.7;
 }
-
-/* =====================================
-   12. FOOD MENU TOOLS
-===================================== */
 
 .menu-tools {
   display: flex;
@@ -429,10 +396,6 @@ input::placeholder {
   font-size: 14px;
   font-weight: 700;
 }
-
-/* =====================================
-   13. FOOD GRID & FOOD CARDS
-===================================== */
 
 .food-grid {
   display: grid;
@@ -455,17 +418,22 @@ input::placeholder {
   box-shadow: 0 14px 30px rgba(230, 75, 53, 0.16);
 }
 
-.food-emoji {
+.food-image {
   height: 155px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 75px;
-  background: linear-gradient(
-    135deg,
-    #FFF0DF,
-    #FFE0CC
-  );
+  width: 100%;
+  overflow: hidden;
+  background: var(--light-orange);
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.food-card:hover .food-image img {
+  transform: scale(1.08);
 }
 
 .food-info {
@@ -488,10 +456,6 @@ input::placeholder {
   width: calc(100% - 30px);
   margin: 12px 15px 18px;
 }
-
-/* =====================================
-   14. SHOPPING CART
-===================================== */
 
 .cart-panel {
   background: var(--white);
@@ -534,7 +498,6 @@ input::placeholder {
   color: var(--muted);
 }
 
-/* Cart rows created by JavaScript */
 .cart-item {
   display: flex;
   justify-content: space-between;
@@ -574,10 +537,6 @@ input::placeholder {
 .remove-btn {
   background: var(--tomato) !important;
 }
-
-/* =====================================
-   15. BILL DETAILS
-===================================== */
 
 .bill {
   max-width: 450px;
@@ -625,10 +584,6 @@ input::placeholder {
   background: var(--orange);
 }
 
-/* =====================================
-   16. POPUP SECTION
-===================================== */
-
 #popups .button-grid {
   margin-top: 30px;
 }
@@ -637,10 +592,6 @@ input::placeholder {
   max-width: 750px;
   margin: 20px auto 0;
 }
-
-/* =====================================
-   17. FOOTER
-===================================== */
 
 footer {
   background: var(--tomato-dark);
@@ -653,10 +604,6 @@ footer p {
   font-size: 14px;
   letter-spacing: 0.5px;
 }
-
-/* =====================================
-   18. RESPONSIVE DESIGN
-===================================== */
 
 @media (max-width: 900px) {
   .site-header {
@@ -676,15 +623,17 @@ footer p {
   }
 
   .hero-art {
-    width: 210px;
-    height: 210px;
-    min-width: 180px;
+    width: 100%;
+    max-width: 500px;
+    height: 500px;
+    min-width: unset;
   }
+}
 
   .section {
     padding: 60px 6%;
   }
-}
+
 
 @media (max-width: 650px) {
   .site-header {
@@ -722,6 +671,13 @@ footer p {
     margin-left: auto;
     margin-right: auto;
   }
+
+  .hero-art {
+  width: 100%;
+  max-width: 400px;
+  height: 260px;
+  min-width: unset;
+ }
 
   .hero-art {
     width: 180px;
