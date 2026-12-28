@@ -6,9 +6,9 @@
   <title>Campus Canteen | Interactive JavaScript Lab</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
 </head>
 <body>
-  <div id="tsParticles"></div>
   <header class="site-header">
     <a class="brand" href="#home">Campus<span>Canteen</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
@@ -26,7 +26,7 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <p class="eyebrow">Canteen Food</p>
+        <p class="eyebrow" data-aos="flip-left">Canteen Food</p>
         <h1 data-splitting>Your campus cravings,<br>
           <span>one click away.</span>
         </h1>
@@ -160,7 +160,7 @@
         <span id="menuCount">6 items available</span>
       </div>
       <div class="food-grid" id="foodGrid">
-        <article class="food-card" data-name="Veg Fried Rice">
+        <article class="food-card" data-name="Veg Fried Rice" data-aos="fade-right">
           <div class="food-image">
             <img src="images/Veg-Fried-Rice.jpg" alt="Veg Fried Rice">
         </div>
@@ -170,9 +170,9 @@
           </div>
           <button class="primary-btn add-cart-btn" data-id="1">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Chicken Biryani">
+        <article class="food-card" data-name="Chicken Biryani" data-aos="fade-left">
           <div class="food-image">
-            <img src="images/chicken-biryani.jpg" alt="Chicken Biryani">
+            <img src="images/chicken-biryani.jpg" alt="Chicken Biryani",>
         </div>
           <div class="food-info">
             <h3>Chicken Biryani</h3>
@@ -180,7 +180,7 @@
           </div>
           <button class="primary-btn add-cart-btn" data-id="2">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Dosa">
+        <article class="food-card" data-name="Dosa" data-aos="fade-right">
           <div class="food-image">
             <img src="images/dosa.jpg" alt="Dosa">
         </div>
@@ -190,7 +190,7 @@
           </div>
           <button class="primary-btn add-cart-btn" data-id="3">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="manchuria">
+        <article class="food-card" data-name="manchuria" data-aos="fade-left">
           <div class="food-image">
             <img src="images/manchuria.jpg" alt="manchuria">
         </div>
@@ -200,7 +200,7 @@
           </div>
           <button class="primary-btn add-cart-btn" data-id="4">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Fresh Juice">
+        <article class="food-card" data-name="Fresh Juice" data-aos="fade-right">
           <div class="food-image">
             <img src="images/fresh-juice.jpg" alt="Fresh Juice">
         </div>
@@ -210,7 +210,7 @@
             </div>
           <button class="primary-btn add-cart-btn" data-id="5">Add to Cart</button>
         </article>
-         <article class="food-card" data-name="Noodles">
+         <article class="food-card" data-name="Noodles" data-aos="fade-up">
           <div class="food-image">
             <img src="images/noodles.jpg" alt="Noodles">
         </div>
@@ -259,6 +259,8 @@
 
   <footer><p>&copy; 2023 Campus Canteen. All rights reserved.</p></footer>
   <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
   <script src="script.js" defer></script>
 </body>
 </html>

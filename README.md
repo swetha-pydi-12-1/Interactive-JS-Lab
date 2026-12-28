@@ -29,7 +29,7 @@ Campus Canteen is a single-page interactive web application developed using HTML
 - Automatic subtotal, GST, discount, and final bill calculation.
 - Order confirmation using JavaScript popup boxes.
 - Responsive design for different screen sizes.
-
+- Added Animations using libraries AOS.js,GSAP.js,splitting.js
 ## Project Structure
 
 Interactive-JS-Lab/
