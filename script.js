@@ -565,6 +565,13 @@ function initializeNavigation() {
       offset:100
     });
    
+    gsap.from(".hero-art img", {
+    scale: 1.5,
+    opacity: 0,
+    duration: 2,
+    ease: "power2.out"
+});
+
     
     initializeFunctions();
     initializeEvents();
