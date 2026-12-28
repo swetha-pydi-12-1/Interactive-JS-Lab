@@ -734,3 +734,26 @@ footer p {
     width: 100%;
   }
 }
+
+[data-splitting] .char {
+    display: inline-block;
+    opacity: 0;
+
+    animation: letterAnimation 0.8s ease forwards;
+
+    animation-delay: calc(
+        var(--char-index) * 0.08s
+    );
+}
+
+@keyframes letterAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

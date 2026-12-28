@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campus Canteen | Interactive JavaScript Lab</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
 </head>
 <body>
+  <div id="tsParticles"></div>
   <header class="site-header">
     <a class="brand" href="#home">Campus<span>Canteen</span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
@@ -26,7 +27,9 @@
     <section class="hero" id="home">
       <div class="hero-content">
         <p class="eyebrow">Canteen Food</p>
-        <h1>Your campus cravings,<br><span>one click away.</span></h1>
+        <h1 data-splitting>Your campus cravings,<br>
+          <span>one click away.</span>
+        </h1>
         <p>Explore JavaScript concepts and order your favourite food from the campus canteen.</p>
         <a class="primary-btn" href="#menu">Explore Food Menu</a>
       </div>
@@ -37,13 +40,23 @@
 
     <section class="section" id="variables">
       <div class="section-heading">
-        <p class="eyebrow">MODULE 01</p><h2>JavaScript Variables & Scope</h2>
+        <p class="eyebrow">MODULE 01</p>
+        <h2>JavaScript Variables & Scope</h2>
         <p>Explore var, let, const and the different types of scope.</p>
       </div>
       <div class="concept-grid">
-        <article class="concept-card"><h3>var</h3><p>Function-scoped declaration. Can be reassigned and redeclared.</p><code>var canteenName = "Campus Canteen";</code></article>
-        <article class="concept-card"><h3>let</h3><p>Block-scoped declaration. Can be reassigned but not redeclared in the same scope.</p><code>let cartItems = 2;</code></article>
-        <article class="concept-card"><h3>const</h3><p>Block-scoped declaration. Cannot be reassigned.</p><code>const gstRate = 5;</code></article>
+        <article class="concept-card">
+          <h3>var</h3>
+          <p>Function-scoped declaration. Can be reassigned and redeclared.</p>
+          <code>var canteenName = "Campus Canteen";</code>
+        </article>
+        <article class="concept-card">
+          <h3>let</h3>
+          <p>Block-scoped declaration. Can be reassigned but not redeclared in the same scope.</p>
+          <code>let cartItems = 2;</code>
+        </article>
+        <article class="concept-card">
+          <h3>const</h3><p>Block-scoped declaration. Cannot be reassigned.</p><code>const gstRate = 5;</code></article>
       </div>
       <div class="demo-panel">
         <h3>Explore Variable Scope</h3>
@@ -55,7 +68,8 @@
 
     <section class="section alternate" id="functions">
       <div class="section-heading">
-        <p class="eyebrow">MODULE 02</p><h2>JavaScript Functions</h2>
+        <p class="eyebrow">MODULE 02</p>
+        <h2>JavaScript Functions</h2>
         <p>Functions are reusable blocks of code that perform a particular task.</p>
       </div>
       <div class="button-grid">
@@ -66,7 +80,8 @@
         <button class="demo-btn" id="iifeBtn">Run IIFE</button>
       </div>
       <pre class="output" id="functionOutput">Click a button to see the function result...</pre>
-      <p class="small-note">The examples also demonstrate functions with/without parameters and return values. Open the Console to inspect additional output.</p>
+      <p class="small-note">The examples also demonstrate functions with/without 
+        parameters and return values. Open the Console to inspect additional output.</p>
     </section>
 
     <section class="section" id="events">
@@ -91,15 +106,20 @@
           <label for="eventName">Enter your name</label>
           <input id="eventName" type="text" placeholder="Your name">
           <label for="eventCategory">Choose a category</label>
-          <select id="eventCategory"><option value="">Select</option><option>Snacks</option><option>Meals</option><option>Drinks</option></select>
-          <p id="formEventOutput" class="event-output">Focus, blur, input and change events are demonstrated here.</p>
+          <select id="eventCategory">
+            <option value="">Select</option>
+            <option>Snacks</option><option>Meals</option>
+            <option>Drinks</option></select>
+          <p id="formEventOutput" class="event-output">Focus, blur,
+             input and change events are demonstrated here.</p>
         </article>
       </div>
     </section>
 
     <section class="section alternate" id="triggers">
       <div class="section-heading">
-        <p class="eyebrow">MODULE 04</p><h2>Event Triggers & Handling</h2>
+        <p class="eyebrow">MODULE 04</p>
+        <h2>Event Triggers & Handling</h2>
         <p>Compare inline handling, DOM event properties, event listeners and programmatic events.</p>
       </div>
       <div class="button-grid">
@@ -117,7 +137,8 @@
 
     <section class="section" id="popups">
       <div class="section-heading">
-        <p class="eyebrow">MODULE 05</p><h2>JavaScript Popup Boxes</h2>
+        <p class="eyebrow">MODULE 05</p>
+        <h2>JavaScript Popup Boxes</h2>
         <p>Test the browser's alert(), confirm() and prompt() dialog boxes.</p>
       </div>
       <div class="button-grid">
@@ -130,7 +151,8 @@
 
     <section class="section alternate" id="menu">
       <div class="section-heading">
-        <p class="eyebrow">MINI APPLICATION</p><h2>Food Menu & Shopping Cart</h2>
+        <p class="eyebrow">MINI APPLICATION</p>
+        <h2>Food Menu & Shopping Cart</h2>
         <p>Select your favourite food, manage quantities and calculate your bill.</p>
       </div>
       <div class="menu-tools">
@@ -201,13 +223,32 @@
       </div>
 
       <div class="cart-panel" id="cart">
-        <div class="cart-title"><div><p class="eyebrow">YOUR SELECTION</p><h3>Shopping Cart</h3></div><span class="cart-count" id="cartCount">0 items</span></div>
-        <div id="cartItems" class="cart-items"><p class="empty-cart">Your cart is empty. Add something delicious!</p></div>
+        <div class="cart-title"><div>
+          <p class="eyebrow">YOUR SELECTION</p>
+          <h3>Shopping Cart</h3>
+        </div>
+        <span class="cart-count" id="cartCount">0 items</span>
+      </div>
+        <div id="cartItems" class="cart-items">
+          <p class="empty-cart">Your cart is empty. Add something delicious!</p>
+        </div>
         <div class="bill">
-          <div><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
-          <div><span>GST (5%)</span><strong id="gst">₹0.00</strong></div>
-          <div><span>Discount (10%)</span><strong id="discount">−₹0.00</strong></div>
-          <div class="grand-total"><span>Final Total</span><strong id="finalTotal">₹0.00</strong></div>
+          <div>
+            <span>Subtotal</span>
+            <strong id="subtotal">₹0.00</strong>
+          </div>
+          <div>
+            <span>GST (5%)</span>
+            <strong id="gst">₹0.00</strong>
+          </div>
+          <div>
+            <span>Discount (10%)</span>
+            <strong id="discount">−₹0.00</strong>
+          </div>
+          <div class="grand-total">
+            <span>Final Total</span>
+            <strong id="finalTotal">₹0.00</strong>
+          </div>
         </div>
         <button class="primary-btn checkout-btn" id="placeOrderBtn">Place Order</button>
         <p class="small-note">Discount is calculated on the subtotal. GST is calculated on the subtotal after discount.</p>
@@ -217,5 +258,7 @@
   </main>
 
   <footer><p>&copy; 2023 Campus Canteen. All rights reserved.</p></footer>
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

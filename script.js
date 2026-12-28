@@ -117,8 +117,6 @@ function initializeFunctions() {
 }
 
 
-// 3. EVENTS
-
 function initializeEvents() {
 
   const mouseDemo = document.getElementById("mouseDemo");
@@ -194,8 +192,6 @@ function initializeEvents() {
 }
 
 
-// 4. EVENT TRIGGERS
-
 function inlineEventDemo() {
   document.getElementById("triggerOutput").textContent =
     "Inline event: onclick called inlineEventDemo().";
@@ -261,8 +257,6 @@ function initializeTriggers() {
 }
 
 
-// 5. POPUP BOXES
-
 function initializePopups() {
 
   document.getElementById("alertBtn").addEventListener("click", function() {
@@ -294,8 +288,6 @@ function initializePopups() {
 }
 
 
-// 6. FOOD ITEMS
-
 const foodItems = [
   { id: 1, name: "Veg Fried Rice", price: 80 },
   { id: 2, name: "Chicken Biryani", price: 150 },
@@ -306,7 +298,6 @@ const foodItems = [
 ];
 
 
-// CART UPDATE EVENT
 
 function notifyCartUpdated() {
   document.getElementById("cart").dispatchEvent(
@@ -316,8 +307,6 @@ function notifyCartUpdated() {
   );
 }
 
-
-// 7. SHOPPING CART
 
 function addToCart(itemId, quantity = 1) {
 
@@ -372,7 +361,6 @@ function formatRupees(amount) {
 }
 
 
-// 8. DISPLAY CART
 
 function renderCart() {
 
@@ -436,8 +424,6 @@ function renderCart() {
 }
 
 
-// 9. INITIALIZE SHOPPING CART
-
 function initializeShoppingCart() {
 
   document.querySelectorAll(".add-cart-btn").forEach(button => {
@@ -471,7 +457,6 @@ function initializeShoppingCart() {
   });
 
 
-  // FOOD SEARCH
 
   document.getElementById("foodSearch").addEventListener("input", function() {
 
@@ -493,8 +478,6 @@ function initializeShoppingCart() {
 
   });
 
-
-  // PLACE ORDER
 
   document.getElementById("placeOrderBtn").addEventListener("click", function() {
 
@@ -549,8 +532,6 @@ function initializeShoppingCart() {
 }
 
 
-// 10. NAVIGATION
-
 function initializeNavigation() {
 
   const toggle = document.getElementById("menuToggle");
@@ -570,13 +551,13 @@ function initializeNavigation() {
 }
 
 
-// 11. INITIALIZE APPLICATION
-
 (function initializeApplication() {
 
   console.log(`${canteenName} initialized.`);
 
   document.addEventListener("DOMContentLoaded", function() {
+
+    Splitting();
 
     initializeFunctions();
     initializeEvents();
@@ -597,3 +578,4 @@ function initializeNavigation() {
   });
 
 })();
+
